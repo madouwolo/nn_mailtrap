@@ -1,0 +1,12 @@
+[(#REM) Choix « Mailtrap » dans Configuration > Facteur. Le jeton n'est jamais affiché ni enregistré en base. ]
+<div class="choix">
+	<input type="radio" name="mailer" class="radio" value="mailtrap" id="mailer_mailtrap"[(#ENV{mailer}|=={mailtrap}|oui)checked="checked"]/>
+	<label for="mailer_mailtrap">Utiliser Mailtrap (API)</label>
+</div>
+<p class="explication">
+	[(#EVAL{nnmailtrap_jeton_present()}|oui)Jeton d’API présent (variable d’environnement MAILTRAP_API_TOKEN ou config/api.php).]
+	[(#EVAL{nnmailtrap_jeton_present()}|non)<strong>Aucun jeton d’API</strong> : définir la variable d’environnement MAILTRAP_API_TOKEN avant de choisir Mailtrap.]
+	Envoi vers <code>[(#EVAL{nnmailtrap_hote()})]</code>, catégorie « [(#EVAL{nnmailtrap_categorie()})] ».
+	L’adresse d’envoi doit appartenir à un domaine vérifié dans Mailtrap.
+	Journaux d’envoi : <a href="https://mailtrap.io/sending/email_logs" rel="noopener" target="_blank">mailtrap.io/sending/email_logs</a>.
+</p>

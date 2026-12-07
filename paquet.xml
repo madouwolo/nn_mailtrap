@@ -1,0 +1,15 @@
+<paquet
+	prefix="nnmailtrap"
+	categorie="communication"
+	version="1.0.0"
+	etat="test"
+	compatibilite="[4.2.0;4.4.*]"
+	logo=""
+>
+	<nom>Mailtrap pour Facteur</nom>
+	<!-- Méthode d'envoi « Mailtrap » (API HTTP Email Sending) pour le plugin Facteur. Jeton : variable d'environnement MAILTRAP_API_TOKEN. -->
+	<auteur>Notre Nation</auteur>
+	<licence>GNU/GPL</licence>
+	<necessite nom="facteur" compatibilite="[5.0.0;]" />
+	<pipeline nom="facteur_lister_methodes_mailer" inclure="nnmailtrap_pipelines.php" />
+</paquet>
