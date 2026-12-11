@@ -9,7 +9,8 @@
  * Réglages (config/api.php, facultatifs) :
  *   NN_MAILTRAP_API_URL   adresse d'envoi ; défaut : flux transactionnel https://send.api.mailtrap.io/api/send
  *                         (bac à sable : https://sandbox.api.mailtrap.io/api/send/<numéro de la sandbox>)
- *   NN_MAILTRAP_CATEGORIE catégorie affichée dans les journaux Mailtrap ; défaut : « notrenation ».
+ *   NN_MAILTRAP_CATEGORIE catégorie affichée dans les journaux Mailtrap ; défaut : nom court du site tiré de
+ *                         adresse_site (« exemple » pour https://www.exemple.com), sinon « spip ».
  *
  * Pour envoyer : espace privé > Configuration > Facteur > « Utiliser Mailtrap (API) ».
  * L'adresse d'envoi doit appartenir à un domaine vérifié dans Mailtrap.
@@ -55,7 +56,13 @@ function nnmailtrap_hote(): string {
 }
 
 function nnmailtrap_categorie(): string {
-	$c = defined('NN_MAILTRAP_CATEGORIE') && NN_MAILTRAP_CATEGORIE ? (string) NN_MAILTRAP_CATEGORIE : 'notrenation';
+	if (defined('NN_MAILTRAP_CATEGORIE') && NN_MAILTRAP_CATEGORIE) {
+		$c = (string) NN_MAILTRAP_CATEGORIE;
+	} else {
+		// nom court du site : www.exemple.com -> exemple
+		$hote = preg_replace('/^www\./i', '', (string) parse_url($GLOBALS['meta']['adresse_site'] ?? '', PHP_URL_HOST));
+		$c = $hote !== '' ? strtolower(explode('.', $hote)[0]) : 'spip';
+	}
 	return mb_substr($c, 0, 255);
 }
 

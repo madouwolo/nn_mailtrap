@@ -133,7 +133,7 @@ class FacteurMailtrap extends FacteurMail {
 				'Content-Type: application/json',
 				'Accept: application/json',
 			],
-			CURLOPT_USERAGENT => 'NotreNation-SPIP-Facteur/1.0', // l'API bloque les requêtes sans User-Agent
+			CURLOPT_USERAGENT => 'SPIP-Facteur-nn_mailtrap/1.0', // l'API bloque les requêtes sans User-Agent
 			CURLOPT_RETURNTRANSFER => true,
 			CURLOPT_CONNECTTIMEOUT => 10,
 			CURLOPT_TIMEOUT => 30,

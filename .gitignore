@@ -1,1 +1,9 @@
 .DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+# Ne jamais versionner de jetons
+.env
+*.secrets.php
+config/api.php
